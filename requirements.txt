@@ -1,5 +1,7 @@
+
 Flask
 tensorflow
 numpy
 Pillow
 opencv-python-headless
+gunicorn
