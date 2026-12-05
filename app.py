@@ -233,7 +233,7 @@ def noise_removal():
 def file_too_large(error):
 
     return jsonify({
-        "error": "Image exceeds the 10 MB upload limit."
+        "error": "Image exceeds the 4 MB upload limit."
     }), 413
 
 
@@ -243,3 +243,4 @@ def file_too_large(error):
 
 if __name__ == "__main__":
     app.run(debug=True)
+

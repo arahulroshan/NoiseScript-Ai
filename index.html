@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#03140f">
+    <meta name="description" content="NoiseScript AI - Intelligent handwriting recognition and image noise removal powered by deep learning.">
+
+    <title>NoiseScript AI | Handwriting Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            Noise<span>Script AI</span>
+        </div>
+
+        <div class="nav-label">
+            INTELLIGENT HANDWRITING AI
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <p class="tagline">
+                ✦ POWERED BY DEEP LEARNING
+            </p>
+
+            <h1>
+                Understand Every
+                <span>Handwritten Character.</span>
+            </h1>
+
+            <p class="subtitle">
+                Intelligent handwriting recognition powered by
+                artificial intelligence. Recognize English
+                alphabets and process noisy handwritten images.
+            </p>
+
+        </section>
+
+
+        <!-- RECOGNITION WORKSPACE -->
+        <section class="glass-card">
+
+            <div class="card-heading">
+
+                <h2>Recognition Workspace</h2>
+
+                <span class="status">
+                    ● SYSTEM READY
+                </span>
+
+            </div>
+
+
+            <!-- MODE SELECTOR -->
+            <div class="mode-selector">
+
+                <button
+                    type="button"
+                    class="mode-btn"
+                    data-mode="digit">
+
+                    Digits
+
+                </button>
+
+                <button
+                    type="button"
+                    class="mode-btn active"
+                    data-mode="alphabet">
+
+                    Alphabets
+
+                </button>
+
+                <button
+                    type="button"
+                    class="mode-btn"
+                    data-mode="word">
+
+                    Words
+
+                </button>
+
+                <button
+                    type="button"
+                    class="mode-btn"
+                    data-mode="sentence">
+
+                    Sentences
+
+                </button>
+
+            </div>
+
+
+            <p class="description" id="modeDescription">
+                Draw an uppercase or lowercase English letter.
+            </p>
+
+
+            <!-- DRAWING CANVAS -->
+            <div class="canvas-wrapper">
+
+                <canvas
+                    id="canvas"
+                    width="280"
+                    height="280"
+                    aria-label="Handwriting drawing canvas">
+                </canvas>
+
+            </div>
+
+
+            <!-- CANVAS BUTTONS -->
+            <div class="button-group">
+
+                <button
+                    type="button"
+                    id="clearBtn"
+                    class="clear-btn">
+
+                    Clear Canvas
+
+                </button>
+
+                <button
+                    type="button"
+                    id="predictBtn"
+                    class="predict-btn">
+
+                    Recognize ↗
+
+                </button>
+
+            </div>
+
+
+            <!-- IMAGE UPLOAD -->
+            <div class="upload-section">
+
+                <h3>Upload Handwriting Image</h3>
+
+                <input
+                    type="file"
+                    id="imageUpload"
+                    accept="image/png,image/jpeg,image/webp"
+                    aria-label="Upload handwriting image">
+
+                <p>
+                    Upload a handwritten character image
+                    in PNG, JPG or WEBP format.
+                </p>
+
+
+                <!-- IMAGE PREVIEW -->
+                <div
+                    id="imagePreviewContainer"
+                    hidden>
+
+                    <h4>Original Image</h4>
+
+                    <img
+                        id="imagePreview"
+                        alt="Uploaded handwriting preview"
+                        hidden>
+
+
+                    <!-- NOISE REMOVAL BUTTON -->
+                    <button
+                        type="button"
+                        id="cleanBtn"
+                        class="clear-btn">
+
+                        Remove Noise
+
+                    </button>
+
+
+                    <!-- CLEANED IMAGE -->
+                    <h4>Processed Image</h4>
+
+                    <img
+                        id="cleanedPreview"
+                        alt="Noise removed handwriting preview"
+                        hidden>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESULT SECTION -->
+        <section class="glass-card result-card">
+
+            <p class="result-label">
+                AI RECOGNITION RESULT
+            </p>
+
+
+            <div class="result-circle">
+
+                <h1 id="result">?</h1>
+
+            </div>
+
+
+            <h2>Recognized Character</h2>
+
+            <p id="confidence">
+                Confidence: --
+            </p>
+
+
+            <div class="result-note">
+                ✦ NoiseScript Neural Analysis
+            </div>
+
+
+            <!-- RESULT ACTIONS -->
+            <div class="button-group">
+
+                <button
+                    type="button"
+                    id="copyBtn"
+                    class="clear-btn">
+
+                    Copy Text
+
+                </button>
+
+                <button
+                    type="button"
+                    id="downloadBtn"
+                    class="predict-btn">
+
+                    Download TXT
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES SECTION -->
+        <section class="info-section">
+
+            <div class="info-item">
+
+                <h3>A–Z</h3>
+
+                <p>Uppercase Recognition</p>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <h3>a–z</h3>
+
+                <p>Lowercase Recognition</p>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <h3>CV</h3>
+
+                <p>Noise Processing</p>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <h3>AI</h3>
+
+                <p>Deep Learning</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- DEVELOPMENT NOTICE -->
+        <section class="glass-card">
+
+            <h3>Upcoming AI Capabilities</h3>
+
+            <p>
+                Digit recognition, handwritten word recognition
+                and sentence recognition are planned for
+                upcoming development stages.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            NoiseScript AI © 2026 |
+            Flask · TensorFlow · OpenCV
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
